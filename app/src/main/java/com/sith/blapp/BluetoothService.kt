@@ -55,6 +55,18 @@ class BluetoothService {
         }
     }
 
+
+    fun disconnect(onDisconnected: () -> Unit) {
+        try {
+            socket?.close()
+            socket = null
+            input = null
+            output = null
+            onDisconnected()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
     fun send(message: String) {
         try {
             output?.write(message.toByteArray())

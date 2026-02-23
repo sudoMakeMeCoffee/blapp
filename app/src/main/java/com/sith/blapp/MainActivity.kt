@@ -19,6 +19,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnSend: Button
     private lateinit var btnConnect: Button
 
+    private lateinit var btnDisconnect: Button
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -34,6 +36,18 @@ class MainActivity : AppCompatActivity() {
 
         btnConnect.setOnClickListener {
             showDeviceList()
+        }
+
+        btnDisconnect = findViewById(R.id.btnDisconnect)
+
+        btnDisconnect.setOnClickListener {
+
+            bluetoothService.disconnect {
+
+                runOnUiThread {
+                    tvTerminal.append("Disconnected Successfully\n")
+                }
+            }
         }
 
         btnSend.setOnClickListener {
